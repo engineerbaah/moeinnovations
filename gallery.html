@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Moe Innovation Africa</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/header-footer.css">
+    <link rel="shortcut icon" href="gallery/logo-removebg-preview.png" type="image/x-icon">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+    
+    :root {
+        --header-footer-bg: #003366;
+        --header-footer-color: #ffffff;
+        --body-bg: #f4faff;
+        --body-color: #212721;
+        --link-color: #0066cc;
+        --link-hover-color: #004099;
+        --other-dark-bg: #002f6c;
+        --cta-bg: #0073e6;
+        --cta-text-color: #ffffff;
+        --btn-bg: #0066cc;
+        --btn-hover-bg: #004099;
+        --btn-text-color: #ffffff;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--body-bg);
+    }
+    
+    .gallery-section, .video-section {
+        padding: 20px;
+    }
+    
+    .gallery-head h1, .video-section h1 {
+        font-size: 2.5em;
+        text-align: center;
+        margin-bottom: 20px;
+        color: var(--link-color);
+    }
+    
+    .gallery-head p {
+        color: #080a1f;
+        text-align: center;
+        font-size: 1.1em;
+        margin-bottom: 20px;
+    }
+    
+    .gallery-section {
+        padding: 20px;
+    }
+    
+    .masonry-gallery {
+        column-count: 4;
+        column-gap: 15px;
+    }
+    
+    .masonry-gallery img {
+        width: 100%;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        display: block;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .masonry-gallery img:hover {
+        transform: scale(1.05);
+    }
+    
+    #fullscreen-view {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+    
+    #fullscreen-view.visible {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    
+    .fullscreen-content {
+        text-align: center;
+    }
+    
+    #fullscreen-image {
+        max-width: 90%;
+        max-height: 80%;
+        border-radius: 10px;
+    }
+    
+    .hidden {
+        display: none;
+    }
+    
+    #fullscreen-view:after {
+        content: "Click anywhere to close";
+        display: block;
+        color: #aaa;
+        font-size: 0.9em;
+        margin-top: 10px;
+    }
+    
+    /* Responsive Layout */
+    @media (max-width: 1024px) {
+        .masonry-gallery {
+            column-count: 3;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .masonry-gallery {
+            column-count: 2;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .masonry-gallery {
+            column-count: 1;
+        }
+    }
+    
+    .video-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+    
+    .video-item video {
+        width: 100%;
+        max-width: 400px;
+        height: 250px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+</style>
+<body>
+    <!-- Header with logo and navigation -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="gallery/logo-removebg-preview.png" alt="">
+                <span class="logo-name">
+                    <h1>Moe Innovation Africa</h1>
+                    <i>By the Youth, For the Youth</i>
+                </span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="services.html"><i class="fas fa-concierge-bell"></i> Services</a></li>
+                    <li><a href="gallery.html" class="active"><i class="fas fa-images"></i> Gallery</a></li>
+                    <li><a href="success.html"><i class="fas fa-star"></i> Success Stories</a></li>
+                    <li><a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <!-- Masonry Image Gallery -->
+        <section id="gallery" class="gallery-section">
+            <div class="gallery-head">
+                <h1>Our Services Gallery</h1>
+                <p>Check out our services gallery to see our team in action. <br>Click on an image to view it in full screen.</p>
+            </div>
+            <div class="masonry-gallery">
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/activities (1).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/activities (2).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/activities (3).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/activities (4).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/activities (5).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/activities (6).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/activities (7).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/activities (8).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/activities (9).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/activities (10).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/activities (11).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/Metal Poster Displate _Hiv Aids Awareness_.jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/poster (1).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/poster (2).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/poster (3).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/poster (4).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/poster (5).jpg" alt="thumbnail">
+                </div>
+                <div class="gallery-item" onclick="showImage(this)">
+                    <img src="gallery/Metal Poster Displate _Hiv Aids Awareness_.jpg" alt="thumbnail">
+                </div>
+            </div>
+            <div id="fullscreen-view" class="hidden" onclick="closeFullscreen()">
+                <div class="fullscreen-content">
+                    <img id="fullscreen-image" src="" alt="Full Screen">
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Gallery -->
+        <section id="videos" class="video-section">
+            <h1>Video Gallery</h1>
+            <div class="video-gallery">
+                <div class="video-item">
+                    <video controls preload="auto">
+                        <source src="gallery/VID-20220821-WA0119 - Moses Gbekle.mp4" type="video/mp4">
+                        Your browser does not support the video tag. Please enable video playback or update your browser.
+                    </video> 
+                </div>
+                <div class="video-item">
+                    <iframe src="https://www.youtube.com/embed/9bZkp7q19f0" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="video-item">
+                    <iframe src="https://www.youtube.com/embed/tgbNymZ7vqY" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="above-content">
+            <div class="footer-item texts">
+                <h1>Moe <span>Innovation Africa</span></h1>
+                <i>By the Youth, For the Youth</i>
+                <img src="gallery/logo-removebg-preview.png" alt="" 
+                style="height: 8em;">
+                
+            </div>            
+            
+            <div class="footer-item">
+                <h5>Get In Touch</h5>
+                <div class="contact-content">
+                    <p><i class="fa fa-map-marker"></i>Sowutuom, Accra - Ghana</p>
+                    <p><i class="fa fa-phone"></i>+233 5097 04 482</p>
+                    <p><i class="fa fa-envelope"></i>moeinafrica@gmail.com</p>
+                    <p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://t.co/PvPqYqb7Io" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://x.com/moeinafrica" target="_blank"><i class="fab fa-twitter"></i></a>
+                            <a href="https://www.instagram.com/moeinafrica?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-item">
+                <h5>Popular Links</h5>
+                <div class="links">
+                    <a href="index.html"><i class="fa fa-angle-right"></i> Home</a>
+                    <a href="about.html"><i class="fa fa-angle-right"></i> About Us</a>
+                    <a href="services.html"><i class="fa fa-angle-right"></i> Our Services</a>
+                    <a href="contact.html"><i class="fa fa-angle-right"></i> Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-item footer-form">
+                <h5>News Letter</h5>
+                <form action="submit_form.php" method="POST">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required="required" />
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email" required="required" />
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Submit" class="submit">
+                    </div>
+                </form>
+            </div>            
+        </div>
+        <div class="below-content">
+            <div class="copyright">
+                <p>&copy; <a href="#">2024 Moe Innovation Africa.</a>. All Rights Reserved. Designed by <a href="https://wa.me/233558868522" class="developer">Spotless Tech's</a></p>
+            </div>
+            <div class="other-pages">
+                <ul>
+                    <li><a href="privacy.html"><i class="fa fa-lock"></i> Privacy</a></li>
+                    <li><a href="faq.html"><i class="fa fa-question-circle"></i> FAQs</a></li>
+                    <li><a href="terms.html"><i class="fa fa-file"></i> Terms</a></li>
+                    <li><a href="help.html"><i class="fa fa-life-ring"></i> Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function showImage(item) {
+            const fullscreenView = document.getElementById('fullscreen-view');
+            const fullscreenImage = document.getElementById('fullscreen-image');
+            const fullscreenCaption = document.getElementById('fullscreen-caption');
+
+            // Get image and caption from the clicked item
+            const img = item.querySelector('img');
+            const caption = item.querySelector('.caption').textContent;
+
+            // Set image and caption in the fullscreen view
+            fullscreenImage.src = img.src;
+            fullscreenCaption.textContent = caption;
+
+            // Display the fullscreen view
+            fullscreenView.classList.add('visible');
+        }
+
+        function closeFullscreen() {
+            const fullscreenView = document.getElementById('fullscreen-view');
+            fullscreenView.classList.remove('visible');
+        }
+    </script>
+</body>
+<div id="loader">
+    <div class="spinner-dots">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+</div>
+
+<!-- Back to Top Button -->
+<button id="back-to-top" title="Back to Top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+<script src="index.js"></script>
+</html>

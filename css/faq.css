@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --header-footer-bg: #003366;
+    --header-footer-color: #ffffff;
+    --body-bg: #f4faff;
+    --body-color: #212721;
+    --link-color: #0066cc;
+    --link-hover-color: #004099;
+    --other-dark-bg: #002f6c;
+    --cta-bg: #0073e6;
+    --cta-text-color: #ffffff;
+    --btn-bg: #0066cc;
+    --btn-hover-bg: #004099;
+    --btn-text-color: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--body-bg);
+    color: var(--body-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+main .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Hero Section */
+.page-header {
+    background: url(../gallery/activities\ \(8\).jpg) center no-repeat;
+    background-size: cover;
+    color: var(--header-footer-color);
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 2em;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+
+.head-container {
+    z-index: 2;
+    position: relative;
+}
+
+.head-container h1 {
+    color: var(--body-bg);
+    font-size: 5rem;
+}
+
+.head-container p {
+    font-size: 1.2rem;
+}
+
+main .container h1 {
+    font-size: 2.5rem;
+    color: var(--header-footer-bg);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.faq-item {
+    background-color: #81f0f8;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.faq-item h2 {
+    font-size: 1.6rem;
+    color: var(--header-footer-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.faq-item h2:hover {
+    color: var(--cta-bg);
+}
+
+.faq-icon i {
+    font-size: 1.5rem;
+    color: var(--cta-bg);
+    transition: transform 0.3s ease;
+}
+
+.faq-item p {
+    display: none;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    color: var(--body-color);
+}
+
+.faq-item.open p {
+    display: block;
+}
+
+.faq-item.open .faq-icon i {
+    transform: rotate(180deg);
+}
+
+.faq-item:hover {
+    background-color: #f0f0f0;
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        height: 60vh;
+        font-size: 3rem;
+    }
+
+    .head-container h1 {
+        font-size: 3rem;
+    }
+    
+    .faq-item {
+        padding: 1rem;
+    }
+
+    .faq-item h2 {
+        font-size: 1.4rem;
+    }
+
+    .faq-item p {
+        font-size: 1rem;
+    }
+}
