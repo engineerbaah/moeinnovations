@@ -94,6 +94,7 @@ main .container h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
     cursor: pointer;
 }
 
@@ -128,12 +129,14 @@ main .container h1 {
 
 @media (max-width: 768px) {
     .page-header {
-        height: 60vh;
-        font-size: 3rem;
+        height: auto;
+        min-height: 45vh;
+        padding: 3rem 1.25rem;
+        font-size: 1rem;
     }
 
     .head-container h1 {
-        font-size: 3rem;
+        font-size: 2.5rem;
     }
     
     .faq-item {
@@ -141,10 +144,16 @@ main .container h1 {
     }
 
     .faq-item h2 {
-        font-size: 1.4rem;
+        font-size: 1.3rem;
     }
 
     .faq-item p {
         font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .head-container h1 {
+        font-size: 2rem;
     }
 }

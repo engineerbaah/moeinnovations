@@ -54,7 +54,7 @@ main .container p {
 .contact-left,
 .contact-right {
     padding: 40px;
-    flex: 1 1 50%;
+    flex: 1 1 320px;
 }
 
 .contact-left {
@@ -137,6 +137,20 @@ table td:first-child {
     padding: 60px 20px;
     text-align: center;
     position: relative;
+    overflow: hidden;
+}
+
+.contact-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.contact-header > * {
+    position: relative;
+    z-index: 2;
 }
 
 .header-overlay h1 {
@@ -249,30 +263,34 @@ table td:first-child {
 
 @media (max-width: 768px) {
     .contact-page {
-        padding: 2rem 1rem;
+        padding: 1.5rem 1rem;
+    }
+
+    .contact-header {
+        padding: 3rem 1.25rem;
+        margin-bottom: 1.5rem;
     }
 
     .contact-header h1 {
-        font-size: 2.5rem;
+        font-size: 2rem;
     }
 
     .contact-header p {
         font-size: 1rem;
     }
 
-    .contact-page {
-        padding: 2rem 1rem;
-    }
-
+    main .container,
     .container {
         width: 100%;
-        margin: 0;
+        margin: 20px auto;
+        padding: 0 12px;
     }
 
     .contact-left,
     .contact-right {
+        flex: 1 1 100%;
         width: 100%;
-        padding: 10px;
+        padding: 20px;
         margin: 0;
     }
 
@@ -286,7 +304,15 @@ table td:first-child {
         margin-right: 0;
     }
 
+    .map-section {
+        padding: 1.5rem 1rem;
+    }
+
     .map-section h2 {
         font-size: 1.5rem;
+    }
+
+    .map-container iframe {
+        height: 280px;
     }
 }

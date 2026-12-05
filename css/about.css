@@ -147,6 +147,7 @@ section {
 
     .main-about {
         width: 100%;
+        margin: 10px 0;
         text-align: center;
     }
 
@@ -154,9 +155,10 @@ section {
         font-size: 2rem;
     }
 
-    .about-gallery {
+    .about .about-gallery {
         flex-direction: column;
         align-items: center;
+        margin: 10px 0;
     }
 
     .single-image {
@@ -233,6 +235,15 @@ section {
     padding: 40px 20px;
     background: url(../gallery/mission-vision-values.png) no-repeat center center/cover;
     color: var(--body-color);
+    position: relative;
+}
+
+.mission::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1;
 }
 
 .mission .cards {
@@ -245,6 +256,8 @@ section {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     text-align: center;
     transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    z-index: 2;
 }
 
 .mission .cards img {
@@ -330,6 +343,13 @@ section {
     width: 100%;
     height: 100%;
     z-index: -1;
+}
+
+.choose-us-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
 }
 
 .choose-us-container {
@@ -644,6 +664,21 @@ section {
     .team-member {
         width: 90%; /* Single member per row */
         margin: 0 auto 20px; /* Center-align team member */
+    }
+
+    .team-member img {
+        height: auto;
+        max-height: 360px;
+    }
+
+    .team-member .social {
+        position: static;
+        opacity: 1;
+        flex-direction: row;
+        gap: 15px;
+        background: var(--header-footer-bg);
+        padding: 0 10px 12px;
+        height: auto;
     }
 
     .team-members-container {

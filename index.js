@@ -1,13 +1,48 @@
+const getLoader = () => document.getElementById("loader");
+
+let loadFallbackTimer = null;
+
+const hideLoader = () => {
+    if (loadFallbackTimer) {
+        clearTimeout(loadFallbackTimer);
+        loadFallbackTimer = null;
+    }
+    const loader = getLoader();
+    if (loader) loader.classList.add("hidden");
+};
+
+const showLoader = () => {
+    const loader = getLoader();
+    if (loader) loader.classList.remove("hidden");
+};
+
+// Hide the loader as soon as the browser finishes loading
+if (document.readyState === "complete") {
+    hideLoader();
+} else {
+    window.addEventListener("load", hideLoader, { once: true });
+    // Safety fallback in case a third-party resource hangs indefinitely
+    loadFallbackTimer = setTimeout(hideLoader, 10000);
+}
+
+// Ensure loader is hidden when returning via browser Back/Forward cache (bfcache)
+window.addEventListener("pageshow", (event) => {
+    if (event.persisted || document.readyState === "complete") {
+        hideLoader();
+    }
+});
+
+// Show loader when the browser actually begins unloading for navigation
+window.addEventListener("beforeunload", showLoader);
+
 document.addEventListener("DOMContentLoaded", () => {
-    const loader = document.getElementById("loader");
     const burger = document.querySelector('.burger');
     const navLinks = document.querySelector('header nav ul');
     const backToTop = document.getElementById('back-to-top');
 
-    // Hide the loader once the page is fully loaded
-    window.addEventListener("load", () => {
-        if (loader) loader.classList.add("hidden");
-    });
+    if (document.readyState === "complete") {
+        hideLoader();
+    }
 
     // Toggle navigation menu on mobile
     if (burger && navLinks) {
@@ -28,17 +63,36 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Show the loader when navigating to a new page
-    document.querySelectorAll("a").forEach((link) => {
-        if (link.target !== "_blank" && link.href) {
-            link.addEventListener("click", (e) => {
-                e.preventDefault();
-                if (loader) loader.classList.remove("hidden");
-
-                setTimeout(() => {
-                    window.location.href = link.href;
-                }, 300);
-            });
+    // Show loader immediately for valid same-origin page navigations without blocking the browser
+    document.addEventListener("click", (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+            return;
         }
+
+        const link = e.target.closest("a");
+        if (!link || !link.href || link.target === "_blank" || link.hasAttribute("download")) {
+            return;
+        }
+
+        let targetUrl;
+        try {
+            targetUrl = new URL(link.href, window.location.href);
+        } catch {
+            return;
+        }
+
+        if (targetUrl.origin !== window.location.origin) {
+            return;
+        }
+
+        // Ignore same-page hash links (e.g. "#", "#section")
+        const isSamePage =
+            targetUrl.pathname === window.location.pathname &&
+            targetUrl.search === window.location.search;
+        if (isSamePage) {
+            return;
+        }
+
+        showLoader();
     });
 });

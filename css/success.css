@@ -53,15 +53,29 @@ main p {
 
 .success-header {
     background: url(../gallery/background\ \(2\).jpg) center/cover no-repeat, #000;
-    background-size: contain;
+    background-size: cover;
     text-align: center;
-    height: 100vh;
+    min-height: 70vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 60px 15px;
     margin-bottom: 20px;
+    position: relative;
+}
+
+.success-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.success-header > * {
+    position: relative;
+    z-index: 2;
 }
 
 .success-header h1 {
@@ -183,7 +197,8 @@ main p {
         object-fit: cover;
     }
 
-    .story {
+    .story,
+    .story:nth-child(even) {
         flex-direction: column;
     }
 
